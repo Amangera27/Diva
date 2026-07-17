@@ -1,5 +1,49 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-slide-in-right: slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100vw);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  --animate-fluid-1: fluid1 5s ease-in-out infinite;
+  --animate-fluid-2: fluid2 6s ease-in-out infinite;
+  --animate-fluid-3: fluid3 7s ease-in-out infinite;
+
+  @keyframes fluid1 {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.04, 1); }
+  }
+
+  @keyframes fluid2 {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(0.96, 1); }
+  }
+
+  @keyframes fluid3 {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.02, 1); }
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -8,8 +52,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-script: var(--font-great-vibes);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +67,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }
